@@ -1,0 +1,106 @@
+const mongoose = require('mongoose')
+const validator = require('validator')
+
+const jobSchema = new mongoose.Schema({
+    title:{
+        type: String,
+        require :true,
+        maxlength :[100,'Job title can not exceed 100 character']
+    },
+    slug : String,
+    description :{
+        type : String,
+        required: true,
+        maxlength :[100,'Job title can not exceed 100 character']
+    },
+    email:{
+        type:String,
+        reuired:true,
+        validate :[validate.isEmail, 'please add a valid email address'],
+    },
+    address :{
+        type : String,
+        required : true,
+
+    },
+    company:{
+        type: String,
+        required :true,
+
+    },
+    industry :{
+        type : [String],
+        required : true,
+        enum :{
+            values :[
+                "Business",
+                "Information Technology",
+                "Banking",
+                "Telecomunication",
+                "others"
+            ],
+            message : 'Please select correct option for industry'
+        }
+    },
+    jobType :{
+     type : String,
+     reuired : true,
+     enum :{
+            values :[
+                'Permanent',
+                "Temporary",
+                "Internship"
+            ],
+            message : 'Please select correct option for job type'
+        }
+    },
+    minEducation :{
+        type : String,
+        required : true,
+        enum:{
+            values :[
+                'Bachelors',
+                'Masters',
+                'Phd'
+            ],
+            message : 'Please select correct options for education'
+        }
+    },
+    position :{
+        type : Number,
+        default :1
+    },
+    expereince :{
+        type : String,
+        required : true,
+        enum :{
+            values :[
+                'No Experience',
+                '1 year - 2 years',
+                '2 year - 5 years',
+                '5 year+'
+            ],
+            message : 'please select correct option for experience'
+        },
+    },
+    salary :{
+        type : String,
+        reuired : true
+    },
+    postingDate :{
+        type : Date ,
+        default: Date.now
+    },
+    lastDate :{
+        type :Date,
+        default : new Date().setDate(new Date().getData()+7)
+    },
+     applicationApplied :{
+        type : [Object],
+        select : false,
+     }
+
+    
+});
+
+module.exports = mongoose.model('Jobs', jobSchema)
