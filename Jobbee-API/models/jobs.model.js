@@ -5,13 +5,13 @@ const slugify = require('slugify')
 const jobSchema = new mongoose.Schema({
     title:{
         type: String,
-        require :true,
+        required :[true, 'Please enter Job title.'],
         maxlength :[100,'Job title can not exceed 100 character']
     },
     slug : String,
     description :{
         type : String,
-        required: true,
+        required: [true, 'Please enter Job title.'],
         maxlength :[100,'Job title can not exceed 100 character']
     },
     email:{
@@ -21,17 +21,17 @@ const jobSchema = new mongoose.Schema({
     },
     address :{
         type : String,
-        required : true,
+        required :  [true, 'Please add an address.'],
 
     },
     company:{
         type: String,
-        required :true,
+        required :[true, 'Please add Company name.'],
 
     },
     industry :{
         type : [String],
-        required : true,
+        required : [true , 'Please enter industry for this job.'],
         enum :{
             values :[
                 "Business",
@@ -45,7 +45,7 @@ const jobSchema = new mongoose.Schema({
     },
     jobType :{
      type : String,
-     required : true,
+     required : [true, 'Please enter job type.'],
      enum :{
             values :[
                 'Permanent',
@@ -57,7 +57,7 @@ const jobSchema = new mongoose.Schema({
     },
     minEducation :{
         type : String,
-        required : true,
+        required : [true, 'Please enter minimum education for this job.'],
         enum:{
             values :[
                 'Bachelors',
@@ -73,7 +73,7 @@ const jobSchema = new mongoose.Schema({
     },
     experience :{
         type : String,
-        required : true,
+        required : [true, 'Please enter experience required for this job.'],
         enum :{
             values :[
                 'No Experience',
@@ -86,7 +86,7 @@ const jobSchema = new mongoose.Schema({
     },
     salary :{
         type : String,
-        reuired : true
+        reuired : [true, 'Please enter expected salary for this job.']
     },
     postingDate :{
         type : Date ,

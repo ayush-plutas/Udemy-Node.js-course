@@ -1,9 +1,10 @@
 
 const Job = require('../models/jobs.model')
-
+const ErrorHandler = require('../utils/errorHandler')
+const catchAsyncErrors= require('../middlewares/catchAsyncErrors')
 
 //get all jobs
-exports.getJobs = async (req, res, next)=>{
+exports.getJobs = catchAsyncErrors( async (req, res, next)=>{
 
     const jobs = await Job.find()
 
@@ -14,11 +15,11 @@ exports.getJobs = async (req, res, next)=>{
         result : jobs.length,
         data : jobs,
     })
-}
+})
 
 
 // create a new job => /api/v1/job/new
-exports.newJob = async (req, res,next)=>{
+exports.newJob = catchAsyncErrors( async (req, res,next)=>{
     const job = await Job.create(req.body);
     console.log('create hit ', req.body)
 
@@ -27,4 +28,68 @@ exports.newJob = async (req, res,next)=>{
         message : 'job created',
         data : job
     });
-}
+})
+
+// get a single job with id
+exports.getJob = catchAsyncErrors( async (req,res,next)=>{
+ const job = await Job.findById(req.params.id);
+ if(!job){
+        return res.status(404).json({
+            success : false,
+            message : "Job not found"
+        });
+    }
+    res.status(200).json({
+        success : true,
+        data : job,
+        message : "Job found success"
+    })
+})
+
+// updade a job => /api/v1/job/:id
+exports.updateJob= catchAsyncErrors( async (req, res , next)=>{
+    let jobId = req.params.id;
+    let job= await Job.findById(req.params.id);
+   
+    if(!job){
+        // return res.status(404).json({
+        //     success : false,
+        //     message : "Job not found"
+        // });
+        return next(new ErrorHandler('Job not found', 404))
+    }
+
+    job = await Job.findByIdAndUpdate(req.params.id, req.body,{
+        new  :true,
+        runValidators : true,
+
+    })
+
+    res.status(200).json({
+        sucess: true,
+        message : 'Job is updated',
+        data: job
+    })
+
+})
+
+
+// delete a job => /api/v1/job/delete/:id
+exports.deleteJob = catchAsyncErrors( async (req,res,next)=>{
+    let job = await Job.findById(req.params.id)
+
+    if(!job){
+        return res.status(404).json({
+            success : false,
+            message : "Job not found"
+        });
+    }
+    job = await Job.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+        success : true,
+        message : "Job is deleted."
+    });
+
+
+})

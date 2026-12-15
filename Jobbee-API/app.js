@@ -1,11 +1,22 @@
 const express = require('express')
 const dotenv = require('dotenv')
 const app= express();
-
+const errorMiddleware = require('./middlewares/errros')
 // setting up config.env file variables
 dotenv.config({path :'./config/config.env'})
 
 const connectDatabase = require('./config/database')
+
+
+// handling uncaught error
+process.on('uncaughtException', err =>{
+    console.log((`Error :${err.message}`));
+    console.log('Shutting down due to uncaught exception');
+    process.exit(1);
+    
+    
+})
+
 
 //connect database
 connectDatabase();
@@ -27,8 +38,23 @@ const jobs = require('./routes/jobs')
 
 app.use('/api/v1',jobs)
 
+//middleware to handle errror
+app.use(errorMiddleware)
+
 const PORT= process.env.PORT;
-app.listen(PORT, ()=>{
+const server = app.listen(PORT, ()=>{
     console.log(`server started on port ${PORT}`);
     
 })
+
+//handling unhandledRejection error
+process.on('unhandledRejection', err=>{
+    console.log(`Error: ${err.message}`);
+    console.log('Shutting down teh server due to handled promise rejection.');
+    server.close(()=>{
+        process.exit(1);
+    })
+    
+})
+
+console.log(asdfsadf);
