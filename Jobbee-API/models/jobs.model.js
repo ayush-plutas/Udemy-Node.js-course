@@ -1,5 +1,6 @@
 const mongoose = require('mongoose')
 const validator = require('validator')
+const slugify = require('slugify')
 
 const jobSchema = new mongoose.Schema({
     title:{
@@ -16,7 +17,7 @@ const jobSchema = new mongoose.Schema({
     email:{
         type:String,
         reuired:true,
-        validate :[validate.isEmail, 'please add a valid email address'],
+        validate :[validator.isEmail, 'please add a valid email address'],
     },
     address :{
         type : String,
@@ -44,7 +45,7 @@ const jobSchema = new mongoose.Schema({
     },
     jobType :{
      type : String,
-     reuired : true,
+     required : true,
      enum :{
             values :[
                 'Permanent',
@@ -70,7 +71,7 @@ const jobSchema = new mongoose.Schema({
         type : Number,
         default :1
     },
-    expereince :{
+    experience :{
         type : String,
         required : true,
         enum :{
@@ -93,14 +94,19 @@ const jobSchema = new mongoose.Schema({
     },
     lastDate :{
         type :Date,
-        default : new Date().setDate(new Date().getData()+7)
+        default : new Date().setDate(new Date().getDate()+7)
     },
      applicationApplied :{
         type : [Object],
         select : false,
      }
-
     
 });
+
+// // creating slug 
+// jobSchema.pre('save', function(next){
+//     this.slug= slugify(this.tittle,{lower: true})
+//     next()
+// })
 
 module.exports = mongoose.model('Jobs', jobSchema)

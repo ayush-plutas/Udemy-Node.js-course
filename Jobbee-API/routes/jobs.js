@@ -6,6 +6,6 @@ const {getJobs, newJob}= require('../controllers/jobs.controller')
 
 router.get('/jobs', getJobs);
 
-router.post('/jobs/new', newJob);
+router.post('/job/new', newJob);
 
 module.exports=router;

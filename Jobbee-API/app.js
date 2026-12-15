@@ -10,6 +10,7 @@ const connectDatabase = require('./config/database')
 //connect database
 connectDatabase();
 
+app.use(express.json());
 
 // creating own middleware
 const middleware = (req , res, next)=>{
