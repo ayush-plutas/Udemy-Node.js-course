@@ -3,7 +3,7 @@ class ErrorHandler extends Error {
         super(message);
         this.statusCode = statusCode;
 
-        error.captureStackTrace(this, this.constructor)
+        Error.captureStackTrace(this, this.constructor)
     }
 }
 

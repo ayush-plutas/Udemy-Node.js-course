@@ -2,6 +2,7 @@ const express = require('express')
 const dotenv = require('dotenv')
 const app= express();
 const errorMiddleware = require('./middlewares/errros')
+const ErrorHandler = require('./utils/errorHandler')
 // setting up config.env file variables
 dotenv.config({path :'./config/config.env'})
 
@@ -9,13 +10,12 @@ const connectDatabase = require('./config/database')
 
 
 // handling uncaught error
-process.on('uncaughtException', err =>{
-    console.log((`Error :${err.message}`));
-    console.log('Shutting down due to uncaught exception');
-    process.exit(1);
+// process.on('uncaughtException', err =>{
+//     console.log((`Error :${err.message}`));
+//     console.log('Shutting down due to uncaught exception');
+//     process.exit(1);
     
-    
-})
+// })
 
 
 //connect database
@@ -38,6 +38,13 @@ const jobs = require('./routes/jobs')
 
 app.use('/api/v1',jobs)
 
+// handle wronge route error 
+app.all('/{*splat}',(req,res,next)=>{
+    console.log("Wrong route hiting");
+    
+    next(new ErrorHandler(`${req.originalUrl} route not found`,404));
+})
+
 //middleware to handle errror
 app.use(errorMiddleware)
 
@@ -57,4 +64,3 @@ process.on('unhandledRejection', err=>{
     
 })
 
-console.log(asdfsadf);
