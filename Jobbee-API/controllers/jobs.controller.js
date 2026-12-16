@@ -2,11 +2,21 @@
 const Job = require('../models/jobs.model')
 const ErrorHandler = require('../utils/errorHandler')
 const catchAsyncErrors= require('../middlewares/catchAsyncErrors')
+const APIFilters = require('../utils/apiFilters');
 
 //get all jobs
 exports.getJobs = catchAsyncErrors( async (req, res, next)=>{
+    
+    const apiFilters = new APIFilters(Job.find(), req.query)
+    .filter()
+    .sort()
+    .limitFields();
+    // console.log('controller query job',Job.find());
+    // console.log('req.query from controller', req.query);
+    
+    
+    const jobs = await apiFilters.query
 
-    const jobs = await Job.find()
 
   
 

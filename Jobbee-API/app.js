@@ -3,6 +3,7 @@ const dotenv = require('dotenv')
 const app= express();
 const errorMiddleware = require('./middlewares/errros')
 const ErrorHandler = require('./utils/errorHandler')
+app.set('query parser', 'extended')
 // setting up config.env file variables
 dotenv.config({path :'./config/config.env'})
 

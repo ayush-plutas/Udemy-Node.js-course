@@ -85,7 +85,7 @@ const jobSchema = new mongoose.Schema({
         },
     },
     salary :{
-        type : String,
+        type : Number,
         reuired : [true, 'Please enter expected salary for this job.']
     },
     postingDate :{
