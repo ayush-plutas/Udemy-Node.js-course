@@ -9,8 +9,8 @@ exports.getJobs = catchAsyncErrors( async (req, res, next)=>{
     
     const apiFilters = new APIFilters(Job.find(), req.query)
     .filter()
-    .sort()
-    .limitFields();
+    .limitFields()
+    .pagination()
     // console.log('controller query job',Job.find());
     // console.log('req.query from controller', req.query);
     

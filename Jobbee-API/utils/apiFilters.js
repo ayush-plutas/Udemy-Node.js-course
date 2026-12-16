@@ -12,7 +12,7 @@ class APIFilters {
         console.log('querycopy:',queryCopy)
 
         //remove fields from the query
-        const removeFields = ['sort','fields'];
+        const removeFields = ['sort','fields',,'q','limit','page'];
         removeFields.forEach(el=> delete queryCopy[el]);
 
         //advnce filter using : lt. lte, gt, gte
@@ -46,6 +46,16 @@ class APIFilters {
         }else{
             this.query=this.query.select('-__v');
         }
+        return this;
+    }
+
+    //pagination 
+    pagination(){
+        const page = parseInt(this.queryStr.page, 10) || 1
+        const limit = parseInt(this.queryStr.limit,10) ||10
+        const skipResults= (page-1)*limit;
+        this.query = this.query.skip(skipResults).limit(limit);
+
         return this;
     }
 }
