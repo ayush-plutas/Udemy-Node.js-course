@@ -4,6 +4,7 @@ const app= express();
 const errorMiddleware = require('./middlewares/errros')
 const ErrorHandler = require('./utils/errorHandler')
 app.set('query parser', 'extended')
+const cookieparser = require('cookie-parser')
 // setting up config.env file variables
 dotenv.config({path :'./config/config.env'})
 
@@ -23,6 +24,7 @@ const connectDatabase = require('./config/database')
 connectDatabase();
 
 app.use(express.json());
+app.use(cookieparser())
 
 // creating own middleware
 const middleware = (req , res, next)=>{
@@ -36,8 +38,10 @@ const middleware = (req , res, next)=>{
 
 //importing all routes
 const jobs = require('./routes/jobs')
+const auth = require('./routes/auth')
 
-app.use('/api/v1',jobs)
+app.use('/api/v1', jobs)
+app.use('/api/v1', auth )
 
 // handle wronge route error 
 app.all('/{*splat}',(req,res,next)=>{
