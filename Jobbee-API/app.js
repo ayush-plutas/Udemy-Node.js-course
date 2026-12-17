@@ -39,9 +39,12 @@ const middleware = (req , res, next)=>{
 //importing all routes
 const jobs = require('./routes/jobs')
 const auth = require('./routes/auth')
+const user = require('./routes/user')
+
 
 app.use('/api/v1', jobs)
 app.use('/api/v1', auth )
+app.use('/api/v1', user )
 
 // handle wronge route error 
 app.all('/{*splat}',(req,res,next)=>{
