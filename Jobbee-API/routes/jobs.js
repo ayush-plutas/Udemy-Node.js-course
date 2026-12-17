@@ -3,12 +3,14 @@ const router = express.Router()
 
 //importing jobs conroller methods
 const {getJobs, newJob, updateJob, deleteJob, getJob}= require('../controllers/jobs.controller')
+//middleware to authenticated teh user
+const {isAuthenticatedUser, authorizeRoles} = require('../middlewares/auth')
 
-router.get('/jobs', getJobs);
-router.get('/job/:id', getJob)
+router.get('/jobs',isAuthenticatedUser,authorizeRoles('employer', 'admin'), getJobs);
+router.get('/job/:id',isAuthenticatedUser,authorizeRoles('employer', 'admin'), getJob)
 
-router.post('/job/new', newJob);
+router.post('/job/new', isAuthenticatedUser, authorizeRoles('employer', 'admin'), newJob);
 
-router.put('/job/:id', updateJob)
-router.delete('/job/delete/:id', deleteJob)
+router.put('/job/:id', isAuthenticatedUser,authorizeRoles('employer', 'admin'), updateJob)
+router.delete('/job/delete/:id', isAuthenticatedUser,authorizeRoles('employer', 'admin'), deleteJob)
 module.exports=router;
