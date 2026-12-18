@@ -5,6 +5,8 @@ const errorMiddleware = require('./middlewares/errros')
 const ErrorHandler = require('./utils/errorHandler')
 app.set('query parser', 'extended')
 const cookieparser = require('cookie-parser')
+const fileUpload= require('express-fileupload')
+
 // setting up config.env file variables
 dotenv.config({path :'./config/config.env'})
 
@@ -25,6 +27,10 @@ connectDatabase();
 
 app.use(express.json());
 app.use(cookieparser())
+
+//handle file upload
+app.use(fileUpload());
+
 
 // creating own middleware
 const middleware = (req , res, next)=>{
@@ -49,6 +55,7 @@ app.use('/api/v1', user )
 // handle wronge route error 
 app.all('/{*splat}',(req,res,next)=>{
     console.log("Wrong route hiting");
+    console.log("you route hiting:",req.originalUrl);
     
     next(new ErrorHandler(`${req.originalUrl} route not found`,404));
 })
