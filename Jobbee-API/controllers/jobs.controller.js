@@ -113,7 +113,8 @@ exports.deleteJob = catchAsyncErrors( async (req,res,next)=>{
 
 // apply to job using resume
 exports.applyJob = catchAsyncErrors(async (req, res, next) => {
-    let job = await Job.findById(req.params.id)
+    let job = await Job.findById(req.params.id).select('+applicationApplied')
+    console.log('job for apply:',job)
     if (!job) {
         return next(new ErrorHandler('Job not found', 404))
     }
@@ -121,6 +122,13 @@ exports.applyJob = catchAsyncErrors(async (req, res, next) => {
     if (job.lastDate < new Date(Date.now())) {
         return next(new ErrorHandler('Job is expired now.', 400))
     }
+
+    //check the user has applied  before
+     for(let i =0;i<=job.applicationApplied.length;i++){
+        if(job.applicationApplied[i].id===req.user.id){
+            return next(new ErrorHandler('You have alredy applied for this job', 400))
+        }
+     }
 
     //check the files
     if (!req.files) {
