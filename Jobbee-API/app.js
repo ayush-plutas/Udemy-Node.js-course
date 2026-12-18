@@ -6,6 +6,8 @@ const ErrorHandler = require('./utils/errorHandler')
 app.set('query parser', 'extended')
 const cookieparser = require('cookie-parser')
 const fileUpload= require('express-fileupload')
+const rateLimit=require('express-rate-limit')
+
 
 // setting up config.env file variables
 dotenv.config({path :'./config/config.env'})
@@ -30,6 +32,14 @@ app.use(cookieparser())
 
 //handle file upload
 app.use(fileUpload());
+
+//rate limit for api
+const limiter = rateLimit({
+    windows:10*60*1000, //10 min
+    max:100
+})
+
+app.use(limiter)
 
 
 // creating own middleware
