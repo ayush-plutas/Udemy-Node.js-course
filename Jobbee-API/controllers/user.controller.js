@@ -4,6 +4,7 @@ const ErrorHandler = require('../utils/errorHandler')
 const sendToken = require('../utils/jwtToken')
 const path = require('path');
 const { log } = require('console');
+const jobsModel = require('../models/jobs.model');
 //get current user profile
 
 exports.getUserProfile = catchAsyncErrors(async (req, res, next) => {
@@ -53,6 +54,33 @@ exports.updateUser = catchAsyncErrors(async (req, res, next) => {
 
 })
 
+//show alljobs => /api
+
+exports.appliedJobs=catchAsyncErrors(async(req,res,next)=>{
+
+    const jobs= await jobsModel.find({'applicationApplied.id' : req.user.id}).select('+applicationApplied')
+
+    res.status(200).json({
+        success:true,
+        result:jobs.length,
+        data:jobs
+    })
+})
+
+// show all jobs published by the employer
+exports.publishedJobs=catchAsyncErrors(async(req,res,next)=>{
+    console.log('hit the published jobs controller',req.user.id)
+    // const id='6b237d099841a214b55288cd'
+    const jobs = await jobsModel.find({'user' : req.user.id});
+    console.log('published jobs', jobs)
+
+    res.status(200).json({
+        success: true,
+        data:jobs
+    })
+})
+
+
 // delete the user  current loged in
 exports.deleteCurrentUser = catchAsyncErrors(async (req, res, next) => {
     const user = await User.findByIdAndDelete(req.user.id);
@@ -67,4 +95,30 @@ exports.deleteCurrentUser = catchAsyncErrors(async (req, res, next) => {
         data: user
     })
 });
+
+
+// Adding controller methods only accesible by the admin
+
+//show all users to admin
+exports.getAllUsers=catchAsyncErrors(async(req,res,next)=>{
+    const users=await User.find({'role': 'user'})
+    
+    res.status(200).json({
+        success:true,
+        message:'All users found successfully',
+        data:users
+    })
+})
+
+
+//delete user by admin
+exports.deleteUser=catchAsyncErrors(async(req,res,next)=>{
+    const user= await User.findByIdAndDelete(req.params.id)
+
+    res.status(200).json({
+        success: true,
+        message: 'User deleted successfully',
+        data:user
+    })
+})
 
