@@ -65,7 +65,7 @@ exports.getJob = catchAsyncErrors( async (req,res,next)=>{
 
 // updade a job => /api/v1/job/:id
 exports.updateJob= catchAsyncErrors( async (req, res , next)=>{
-    let jobId = req.params.id;
+
     let job= await Job.findById(req.params.id);
    
     if(!job){
@@ -74,6 +74,11 @@ exports.updateJob= catchAsyncErrors( async (req, res , next)=>{
         //     message : "Job not found"
         // });
         return next(new ErrorHandler('Job not found', 404))
+    }
+
+    //check if teh user is owner
+    if(job.user.toString()!==req.user.id && req.user.role !=='admin' ){
+        return next(new ErrorHandler(`User ${req.user.role} is not allowed to update this job`,400))
     }
 
     job = await Job.findByIdAndUpdate(req.params.id, req.body,{
@@ -101,6 +106,13 @@ exports.deleteJob = catchAsyncErrors( async (req,res,next)=>{
             message : "Job not found"
         });
     }
+
+    //check if teh user is owner
+    if(job.user.toString()!==req.user.id && req.user.role !=='admin' ){
+        return next(new ErrorHandler(`User ${req.user.role} is not allowed to update this job`,400))
+    }
+
+    
     job = await Job.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
