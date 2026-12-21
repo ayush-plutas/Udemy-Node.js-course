@@ -30,6 +30,8 @@ exports.getJobs = catchAsyncErrors( async (req, res, next)=>{
 })
 
 
+
+
 // create a new job => /api/v1/job/new
 exports.newJob = catchAsyncErrors( async (req, res,next)=>{
 
@@ -136,7 +138,7 @@ exports.applyJob = catchAsyncErrors(async (req, res, next) => {
     }
 
     //check the user has applied  before
-     for(let i =0;i<=job.applicationApplied.length;i++){
+     for(let i =0;i<job.applicationApplied.length;i++){
         if(job.applicationApplied[i].id===req.user.id){
             return next(new ErrorHandler('You have alredy applied for this job', 400))
         }
@@ -160,7 +162,7 @@ exports.applyJob = catchAsyncErrors(async (req, res, next) => {
 
 
     //renameing resume
-    file.name = `${req.user.name.replace('', '_')}_${job._id}${path.parse(file.name).ext}`
+    file.name = `${req.user.name.replace(' ', '_')}_${job._id}${path.parse(file.name).ext}`
     console.log('req user name:',req.user)
 
     file.mv(`${process.env.UPLOAD_PATH}/${file.name}`, async err => {

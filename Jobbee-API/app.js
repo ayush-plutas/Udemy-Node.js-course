@@ -1,16 +1,16 @@
 const express = require('express')
 const dotenv = require('dotenv')
-const app= express();
+const app = express();
 const errorMiddleware = require('./middlewares/errros')
 const ErrorHandler = require('./utils/errorHandler')
 app.set('query parser', 'extended')
 const cookieparser = require('cookie-parser')
-const fileUpload= require('express-fileupload')
-const rateLimit=require('express-rate-limit')
-
+const fileUpload = require('express-fileupload')
+const rateLimit = require('express-rate-limit')
+const cors = require('cors');
 
 // setting up config.env file variables
-dotenv.config({path :'./config/config.env'})
+dotenv.config({ path: './config/config.env' })
 
 const connectDatabase = require('./config/database')
 
@@ -20,7 +20,7 @@ const connectDatabase = require('./config/database')
 //     console.log((`Error :${err.message}`));
 //     console.log('Shutting down due to uncaught exception');
 //     process.exit(1);
-    
+
 // })
 
 
@@ -30,26 +30,34 @@ connectDatabase();
 app.use(express.json());
 app.use(cookieparser())
 
+
+// Allow requests specifically from your React frontend
+app.use(cors({
+    origin: 'http://localhost:5173', // Change to 3000 if using Create React App
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true // Required if you send cookies or authorization headers
+}));
+
 //handle file upload
 app.use(fileUpload());
 
 //rate limit for api
 const limiter = rateLimit({
-    windows:10*60*1000, //10 min
-    max:100
+    windows: 10 * 60 * 1000, //10 min
+    max: 100
 })
 
 app.use(limiter)
 
 
 // creating own middleware
-const middleware = (req , res, next)=>{
+const middleware = (req, res, next) => {
     console.log("hello from middleware.");
 
     //setting up user globally
-    req.user='Ayush sen';
+    req.user = 'Ayush sen';
     next();
-    
+
 }
 
 //importing all routes
@@ -59,33 +67,33 @@ const user = require('./routes/user')
 
 
 app.use('/api/v1', jobs)
-app.use('/api/v1', auth )
-app.use('/api/v1', user )
+app.use('/api/v1', auth)
+app.use('/api/v1', user)
 
 // handle wronge route error 
-app.all('/{*splat}',(req,res,next)=>{
+app.all('/{*splat}', (req, res, next) => {
     console.log("Wrong route hiting");
-    console.log("you route hiting:",req.originalUrl);
-    
-    next(new ErrorHandler(`${req.originalUrl} route not found`,404));
+    console.log("you route hiting:", req.originalUrl);
+
+    next(new ErrorHandler(`${req.originalUrl} route not found`, 404));
 })
 
 //middleware to handle errror
 app.use(errorMiddleware)
 
-const PORT= process.env.PORT;
-const server = app.listen(PORT, ()=>{
+const PORT = process.env.PORT;
+const server = app.listen(PORT, () => {
     console.log(`server started on port ${PORT}`);
-    
+
 })
 
 //handling unhandledRejection error
-process.on('unhandledRejection', err=>{
+process.on('unhandledRejection', err => {
     console.log(`Error: ${err.message}`);
     console.log('Shutting down teh server due to handled promise rejection.');
-    server.close(()=>{
+    server.close(() => {
         process.exit(1);
     })
-    
+
 })
 

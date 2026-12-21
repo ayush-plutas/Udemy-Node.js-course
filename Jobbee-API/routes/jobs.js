@@ -6,7 +6,7 @@ const {getJobs, newJob, updateJob, deleteJob, getJob, applyJob}= require('../con
 //middleware to authenticated teh user
 const {isAuthenticatedUser, authorizeRoles} = require('../middlewares/auth')
 
-router.get('/jobs',isAuthenticatedUser,authorizeRoles('employer', 'admin'), getJobs);
+router.get('/jobs',isAuthenticatedUser,authorizeRoles('employer', 'admin','user'), getJobs);
 router.get('/job/:id',isAuthenticatedUser,authorizeRoles('employer', 'admin'), getJob)
 
 router.post('/job/new', isAuthenticatedUser, authorizeRoles('employer', 'admin'), newJob);

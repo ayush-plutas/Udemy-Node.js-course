@@ -52,7 +52,7 @@ class APIFilters {
     //pagination 
     pagination(){
         const page = parseInt(this.queryStr.page, 10) || 1
-        const limit = parseInt(this.queryStr.limit,10) ||10
+        const limit = parseInt(this.queryStr.limit,10) ||20
         const skipResults= (page-1)*limit;
         this.query = this.query.skip(skipResults).limit(limit);
 
