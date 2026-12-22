@@ -36,7 +36,7 @@ function App() {
 
         {/* Job Seeker Routes (User Only)  */}
         <Route path="/applied-jobs" element={
-          <ProtectedRoute role="employer">
+          <ProtectedRoute role="user">
             <AppliedJobs />
           </ProtectedRoute>} />
 
