@@ -37,7 +37,7 @@ const jobSchema = new mongoose.Schema({
                 "Business",
                 "Information Technology",
                 "Banking",
-                "Telecomunication",
+                "Telecommunication",
                 "others"
             ],
             message : 'Please select correct option for industry'

@@ -10,7 +10,7 @@ const rateLimit = require('express-rate-limit')
 const cors = require('cors');
 
 // setting up config.env file variables
-dotenv.config({ path: './config/config.env' })
+dotenv.config({ path: './.env' })
 
 const connectDatabase = require('./config/database')
 

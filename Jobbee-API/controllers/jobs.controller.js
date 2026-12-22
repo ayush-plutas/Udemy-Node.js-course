@@ -90,7 +90,7 @@ exports.updateJob= catchAsyncErrors( async (req, res , next)=>{
     })
 
     res.status(200).json({
-        sucess: true,
+        success: true,
         message : 'Job is updated',
         data: job
     })
