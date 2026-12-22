@@ -32,8 +32,10 @@ app.use(cookieparser())
 
 
 // Allow requests specifically from your React frontend
+const UI_REQUEST_URL=process.env.UI_URL
+console.log('ui url is',UI_REQUEST_URL)
 app.use(cors({
-    origin: 'http://localhost:5173', // Change to 3000 if using Create React App
+    origin: `${UI_REQUEST_URL}`, // Change to 3000 if using Create React App
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true // Required if you send cookies or authorization headers
 }));
