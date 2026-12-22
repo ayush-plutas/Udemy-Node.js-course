@@ -70,6 +70,11 @@ app.use('/api/v1', jobs)
 app.use('/api/v1', auth)
 app.use('/api/v1', user)
 
+//health check route for backend server
+app.use('/health', (req, res) => {
+  res.status(200).json({ status: 'ok', message :'Server is running' });
+});
+
 // handle wronge route error 
 app.all('/{*splat}', (req, res, next) => {
     console.log("Wrong route hiting");
