@@ -1,7 +1,7 @@
 import { useAuthStore } from '../store/authStore'
 
 // Base URL loaded from .env 
-const BASE_URL = import.meta.env.BASE_API_URL || '/api/v1'
+const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1'
 
 
 export async function apiRequest(endpoint, options = {}) {
