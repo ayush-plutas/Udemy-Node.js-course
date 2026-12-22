@@ -30,7 +30,7 @@ export default function AdminDashboard() {
     async function handleDeleteUser(userId){
         try {
             await deleteUser(userId);
-            setJobs((prevUsers) => prevUsers.filter((user) => user._id !== userId))
+            setUsers((prevUsers) => prevUsers.filter((user) => user._id !== userId))
             
         } catch (err) {
             setError(err.message || 'Filed to delete user')
