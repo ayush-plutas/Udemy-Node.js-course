@@ -17,17 +17,13 @@ export default function Dashboard() {
 
             async function loadJobs() {
 
-                const [jobsRes, appliedRes] = await Promise.all([
-                    getAllJobs(),
-                    appliedJobs(),
-                ]);
-                setJobs(jobsRes.data || []);
-                setAppliedJobIds((appliedRes.data || []).map((job) => job._id));
-
                 try {
-                    const response = await getAllJobs()
-                    setJobs(response.data || [])
-
+                    const [jobsRes, appliedRes] = await Promise.all([
+                        getAllJobs(),
+                        appliedJobs(),
+                    ]);
+                    setJobs(jobsRes.data || []);
+                    setAppliedJobIds((appliedRes.data || []).map((job) => job._id));
                 } catch (err) {
                     setError(err.message || 'Failed to load jobs..')
 
@@ -88,7 +84,7 @@ export default function Dashboard() {
 
                 {isLoading && <p className="text-slate-500">Loading jobs...</p>}
                 {error && <p className="text-red-600">{error}</p>}
-                { jobs.length===0 && <p>You have not posted any jobs yet...</p>}
+                {jobs.length === 0 && !isLoading && <p>You have not posted any jobs yet...</p>}
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {jobs.map((job) => (
                         <JobCard key={job._id} job={job} onDelete={handleDeleteJob} isApplied={appliedJobIds.includes(job._id)} onApplied={handleJobApplied} />
