@@ -39,7 +39,7 @@ export function AppliedJobs() {
 
         {isLoading && <p className="text-slate-500">Loading applied jobs...</p>}
         {error && <p className="text-red-600">{error}</p>}
-
+        { jobs.length===0 && <p>You have not applied for any jobs yet...</p>  }
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
             <JobCard key={job._id} job={job} isApplied />
